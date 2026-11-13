@@ -1,5 +1,6 @@
 //This program calculates the grade of a term.
 //Created by Meng Fanzhe.
+
 #include<cstdio>
 import std;
 using std::print;
@@ -11,6 +12,7 @@ using std::string;
 using std::ssize;
 using std::domain_error;
 using std::istream;
+using std::ifstream;
 using std::cerr;
 
 double median(span<const double> vec)
@@ -37,12 +39,13 @@ double grade(double mid, double fin, span<const double> homework)
     return grade(mid, fin, median(homework));
 }
 
-istream &read_hw(istream &is, vector<double> &hw)
+istream &read_grade(istream &is, vector<double> &hw,double &mid, double &fin, string &name)
 {
     if (!is) {
-        print(cerr, "ifstream is in not good.\n");
+        print(cerr, "istream is in not good.\n");
         return is;
     }
+    is >> name >> mid >> fin;
     double h = 0;
     while (is >> h) {
         hw.push_back(h);
@@ -56,18 +59,22 @@ istream &read_hw(istream &is, vector<double> &hw)
 
 int main()
 {
-    print("Enter your name, the midterm score and final score. ");
-    string name;
-    double mid = 0.0;
-    double fin = 0.0;
-
-    cin >> name >> mid >> fin;
-
-    println();
-    print("Enter every homework score, one per line, ended with EOF: ");
+    println("Data loaded from onegrade.dat ");
+    ifstream ifs("onegrade.dat");
+    if (!ifs) { println(cerr, "Failed to open the file. Please check out the file.");
+    }
     vector<double> hw;
 
-    if (!read_hw(cin, hw)) { println("Error reading homework grades."); };
+    string name;
+    double mid;
+    double fin;
+
+
+
+    if (!read_grade(ifs, hw, mid, fin, name)) {
+        println("Error reading scores.");
+        return 1;
+    };
 
 
     println();
