@@ -60,7 +60,7 @@ istream &read_grade(istream &is, vector<double> &hw,double &mid, double &fin, st
 int main()
 {
     println("Data loaded from onegrade.dat ");
-    ifstream ifs("onegrade.dat");
+    ifstream ifs("../../onegrade.dat");
     if (!ifs) { println(cerr, "Failed to open the file. Please check out the file.");
     }
     vector<double> hw;
