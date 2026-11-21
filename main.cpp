@@ -22,10 +22,6 @@ int main()
     return 0;
 }
 
-void computeSort(CourseGrade& cg)
-{
-    // todo
-}
 
 struct Grade //类型定义
 {
