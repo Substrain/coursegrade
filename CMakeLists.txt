@@ -17,6 +17,9 @@ target_compile_features(onegrade PRIVATE cxx_std_23)
 target_sources(onegrade
     PRIVATE
         main.cpp
+        read.cpp
+        computesort.cpp
+        print.cpp
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
 )
