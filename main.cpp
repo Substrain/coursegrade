@@ -69,15 +69,13 @@ int main()
     double mid;
     double fin;
 
-
-
     if (!read_grade(ifs, hw, mid, fin, name)) {
         println("Error reading scores.");
         return 1;
     };
 
-
     println();
+
     try {
         println("{}'s total grade is {:.2f}", name, grade(mid, fin, hw));
     } catch (domain_error &e) {
