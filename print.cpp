@@ -8,7 +8,11 @@ using CourseGrade = vector<Grade>; //类型别名
 
 void print(CourseGrade& cg)
 {
-    // todo
+    print("Course: {}\nCredit: {}\n", "software construction and implementation", 5);
+    print("name      total\n");
+    for(auto &g: cg){
+        print("{:<10}{:<.1f}\n", g.name, g.total);
+    }
 }
 
 struct Grade //类型定义
