@@ -1,8 +1,29 @@
-import std;
+#include<istream>
+#include<print>
+#include<vector>
+#include<fstream>
+#include<sstream>
+#include<string>
+
 struct Grade;
 using std::vector;
 using std::string;
+using std::istream;
+using std::ifstream;
+using std::print;
+using std::istringstream;
+using std::getline;
+using std::string;
 using CourseGrade = vector<Grade>; //类型别名
+
+struct Grade //类型定义
+{
+    string name;
+    double midterm;
+    double final;
+    vector<double> homework;
+    double total; //总成绩，该数据成员可声明，也可不用声明
+};
 
 extern istream& operator>>(istream& is, Grade& g);
 void read(CourseGrade& cg)
@@ -26,29 +47,5 @@ void read(CourseGrade& cg)
 
 
 
-// 第三层分解，暂时不考虑错误处理
-    istream& operator>>(istream& is, Grade& g)
-{
-    print("  Reading a student grade... ");
-    if (is) is >> g.name >> g.midterm >> g.final;
-    if (is){
-        for (double h;is >> h;)
-            g.homework.push_back(h);
 
-        if(is.eof()) {
-            is.clear();
-            print("Done!  {}\n", g.name);
-        }
-    }
-    if(!is) print("Error!\n");
-    return is;
-}
 
-struct Grade //类型定义
-{
-    string name;
-    double midterm;
-    double final;
-    vector<double> homework;
-    double total; //总成绩，该数据成员可声明，也可不用声明
-};
