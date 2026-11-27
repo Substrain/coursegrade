@@ -7,14 +7,14 @@ function(_add_executable target)
     add_executable(${target})
 endfunction()
 
-project(onegrade VERSION 0.1 LANGUAGES CXX)
+project(Grade VERSION 0.1 LANGUAGES CXX)
 
-_add_executable(onegrade)
+_add_executable(Grade)
 
-target_compile_features(onegrade PRIVATE cxx_std_23)
+target_compile_features(Grade PRIVATE cxx_std_23)
 
 # C++ Modules support
-target_sources(onegrade
+target_sources(Grade
     PRIVATE
         main.cpp
         read.cpp
@@ -30,8 +30,8 @@ target_sources(onegrade
 
 # Deployment settings
 include(GNUInstallDirs)
-set(CMAKE_INSTALL_PREFIX "/opt/onegrade" CACHE PATH "Install path prefix" FORCE)
-install(TARGETS onegrade
+set(CMAKE_INSTALL_PREFIX "/opt/Grade" CACHE PATH "Install path prefix" FORCE)
+install(TARGETS Grade
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
