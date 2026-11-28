@@ -1,5 +1,4 @@
-// calculate a student's grade
-#include "Grade.h"
+module Grade;
 
 double score(Grade& g)
 {

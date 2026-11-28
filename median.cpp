@@ -1,12 +1,4 @@
-//find the median of a vector
-#include "Grade.h"
-
-#include <algorithm>
-#include <iterator>
-#include <numeric>
-#include <ranges>
-#include <stdexcept>
-#include <vector>
+module Grade;
 
 double median(const std::vector<double>& data)
 {
