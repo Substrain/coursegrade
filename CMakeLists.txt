@@ -23,8 +23,10 @@ target_sources(Grade
         score.cpp
         median.cpp
         istream.cpp
+        Grade.h
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
+
 
 )
 
